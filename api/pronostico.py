@@ -4,7 +4,11 @@ Recibe JSON:  { "anio": 2026, "registros": [ {"empresa": "...", "fecha": "YYYY-M
 Devuelve JSON con resultados ETS, ARIMA, métricas y un log de proceso.
 La lógica es la misma de pronostico_ventas.py (versión escritorio).
 """
+import hashlib
+import hmac
 import json
+import os
+import time
 import warnings
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler
@@ -114,6 +118,23 @@ def calcular(anio, registros):
     return {"ets": ets_res, "arima": arima_res, "metricas": metricas, "log": log}
 
 
+def sesion_valida(cabecera_cookie):
+    """Misma verificación que src/lib/session.ts: cookie pa_session = '<exp>.<hmac-sha256(exp)>'."""
+    secreto = os.environ.get("SESSION_SECRET", "")
+    if not secreto or not cabecera_cookie:
+        return False
+    token = ""
+    for parte in cabecera_cookie.split(";"):
+        k, _, v = parte.strip().partition("=")
+        if k == "pa_session":
+            token = v
+    exp, _, firma = token.partition(".")
+    if not exp.isdigit() or not firma or int(exp) < time.time() * 1000:
+        return False
+    esperado = hmac.new(secreto.encode(), exp.encode(), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(esperado, firma)
+
+
 class handler(BaseHTTPRequestHandler):
     def _enviar(self, codigo, cuerpo):
         datos = json.dumps(cuerpo, ensure_ascii=False).encode("utf-8")
@@ -124,6 +145,8 @@ class handler(BaseHTTPRequestHandler):
         self.wfile.write(datos)
 
     def do_POST(self):
+        if not sesion_valida(self.headers.get("Cookie")):
+            return self._enviar(401, {"error": "No autorizado"})
         try:
             largo = int(self.headers.get("Content-Length", 0))
             body = json.loads(self.rfile.read(largo) or b"{}")

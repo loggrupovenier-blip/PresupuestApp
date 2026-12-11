@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { haySesion } from "@/lib/auth";
 import { Barra } from "@/components/ui";
 
 const MODULOS = [
@@ -7,7 +9,10 @@ const MODULOS = [
   { href: "/costos-fijos", color: "var(--fijos)", titulo: "Costos fijos", texto: "Proyecta el gasto histórico con inflación mensual, aplica ajustes presupuestarios y exporta el resultado." },
 ];
 
-export default function Inicio() {
+export const dynamic = "force-dynamic";
+
+export default async function Inicio() {
+  if (!(await haySesion())) redirect("/login");
   return (
     <>
       <Barra />
