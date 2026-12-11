@@ -6,7 +6,11 @@ import { aNumero, api } from "@/lib/util";
 export function Barra({ titulo, acento }: { titulo?: string; acento?: string }) {
   return (
     <header className="barra" style={acento ? ({ borderTop: `4px solid ${acento}` } as React.CSSProperties) : undefined}>
-      <Link href="/" className="marca">PresupuestApp</Link>
+      <Link href="/" className="marca">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.png" alt="Grupo Venier" className="logo-barra" />
+        <span>PresupuestApp</span>
+      </Link>
       {titulo && <span className="ruta">/ {titulo}</span>}
       <span className="sep" />
       {titulo && <Link href="/" className="btn">Menú principal</Link>}

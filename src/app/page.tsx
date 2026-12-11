@@ -13,6 +13,8 @@ export default function Inicio() {
     <>
       <Barra />
       <main className="cuerpo menu">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.png" alt="Grupo Venier" className="logo-home" />
         <h1>PresupuestApp</h1>
         <p className="lema">Elegí un módulo. La proyección de ventas alimenta a los costos variables: podés cargar el pronóstico guardado sin pasar por Excel.</p>
         {MODULOS.map((m) => (
@@ -22,7 +24,7 @@ export default function Inicio() {
             <span className="ir">Abrir</span>
           </Link>
         ))}
-        <p className="pie">Versión web 2.0 · Los datos guardados viven en Neon.</p>
+        <p className="pie">Versión Web 2.0 - Creada por Matías Santini</p>
       </main>
     </>
   );
