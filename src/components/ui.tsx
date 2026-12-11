@@ -4,17 +4,12 @@ import { useEffect, useState } from "react";
 import { aNumero, api } from "@/lib/util";
 
 export function Barra({ titulo, acento }: { titulo?: string; acento?: string }) {
-  async function salir() {
-    await fetch("/api/logout", { method: "POST" });
-    window.location.href = "/login";
-  }
   return (
     <header className="barra" style={acento ? ({ borderTop: `4px solid ${acento}` } as React.CSSProperties) : undefined}>
       <Link href="/" className="marca">PresupuestApp</Link>
       {titulo && <span className="ruta">/ {titulo}</span>}
       <span className="sep" />
       {titulo && <Link href="/" className="btn">Menú principal</Link>}
-      <button className="btn" onClick={salir}>Salir</button>
     </header>
   );
 }

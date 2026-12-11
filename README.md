@@ -6,6 +6,7 @@ Adaptación web de PresupuestApp: **Next.js** (interfaz + API) en **Vercel**, ba
 |---|---|
 | Costos fijos | En el navegador (lee y exporta Excel ahí mismo) |
 | Costos variables | En el navegador |
+| Gastos reales | En el navegador |
 | Proyección de ventas (ETS + ARIMA) | Función Python en Vercel (`api/pronostico.py`) |
 | Escenarios guardados | Neon, tabla `escenarios` (se crea sola) |
 
@@ -27,10 +28,7 @@ git push -u origin main
 
 ### 3. Vercel
 1. **Add New → Project** e importá el repositorio. Framework: Next.js (se detecta solo).
-2. En **Settings → Environment Variables** cargá:
-   - `DATABASE_URL`: la cadena de Neon.
-   - `APP_PASSWORD`: la contraseña con la que van a entrar.
-   - `SESSION_SECRET`: texto largo aleatorio (`openssl rand -hex 32`).
+2. En **Settings → Environment Variables** cargá `DATABASE_URL` (la cadena de Neon).
 3. **Deploy**. Cada `git push` a `main` vuelve a desplegar.
 
 ### Desarrollo local
@@ -45,7 +43,8 @@ Con `npm run dev` solo anda todo menos la proyección de ventas (la función Pyt
 - **Archivos:** se eligen desde el navegador y las exportaciones se descargan. No hay rutas de disco.
 - **Escenarios en Neon:** cada módulo tiene "Guardar escenario / Cargar". En Costos fijos se guarda la proyección generada, así no hay que volver a subir los Excel.
 - **Pronóstico → Costos variables:** en Costos variables podés elegir un pronóstico guardado (ETS o ARIMA) y usarlo como ventas o retiros, sin pasar por Excel. También se sigue pudiendo cargar el Excel.
-- **Login:** una contraseña única (`APP_PASSWORD`). Se verifica en cada página, en la API de escenarios y en la función Python (no se usa `middleware.ts`, porque Vercel no lo permite junto con funciones Python).
+- **Sin contraseña:** la app es abierta; cualquiera que tenga el link puede usarla.
+- **Gastos reales:** módulo nuevo que unifica los costos de Venier, Venbiere y CV Trade y les asigna el paquete según el maestro.
 - Costos variables calcula siempre ambas empresas; el selector solo muestra u oculta.
 - El porcentaje de retiro editado a mano ahora se conserva (antes se perdía al cambiar de año).
 - "Personal de vacaciones" acepta decimales al editar (antes truncaba a entero).

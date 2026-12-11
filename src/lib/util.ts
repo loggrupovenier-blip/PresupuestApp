@@ -16,9 +16,9 @@ export function aNumero(t: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-export async function leerLibro(file: File): Promise<XLSX.WorkBook> {
+export async function leerLibro(file: File, conFechas = false): Promise<XLSX.WorkBook> {
   const buf = await file.arrayBuffer();
-  return XLSX.read(buf, { type: "array" });
+  return XLSX.read(buf, { type: "array", cellDates: conFechas });
 }
 
 export function hojaAObjetos(wb: XLSX.WorkBook, nombre?: string): Record<string, unknown>[] {

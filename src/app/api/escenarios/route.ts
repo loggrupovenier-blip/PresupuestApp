@@ -1,13 +1,10 @@
 import { NextResponse } from "next/server";
 import { asegurarEsquema, sql } from "@/lib/db";
-import { exigirSesion } from "@/lib/auth";
 
 const MODULOS = ["costos_fijos", "costos_variables", "pronostico"];
 
 // GET /api/escenarios?modulo=costos_fijos  -> lista (sin el JSON pesado)
 export async function GET(req: Request) {
-  const no = await exigirSesion();
-  if (no) return no;
   try {
     const modulo = new URL(req.url).searchParams.get("modulo") || "";
     if (!MODULOS.includes(modulo)) return NextResponse.json({ error: "Módulo inválido" }, { status: 400 });
@@ -21,8 +18,6 @@ export async function GET(req: Request) {
 
 // POST { modulo, nombre, anio, data }  -> crea o sobrescribe por (modulo, nombre)
 export async function POST(req: Request) {
-  const no = await exigirSesion();
-  if (no) return no;
   try {
     const { modulo, nombre, anio, data } = await req.json();
     if (!MODULOS.includes(modulo)) return NextResponse.json({ error: "Módulo inválido" }, { status: 400 });

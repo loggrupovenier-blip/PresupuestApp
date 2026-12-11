@@ -1,7 +1,7 @@
 :root {
   --bg: #e8edf0; --panel: #ffffff; --ink: #1a2630; --muted: #5a6a77; --line: #c9d4db; --line-soft: #e2e9ed;
   --input: #fff0c4; --input-line: #dfbd62; --rojo: #b3261e;
-  --fijos: #2b7a5a; --variables: #2563a8; --pronostico: #b9651a;
+  --fijos: #2b7a5a; --variables: #2563a8; --pronostico: #b9651a; --reales: #7a4a94;
   --accent: #2563a8; --zoom: 1;
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
 }
